@@ -227,7 +227,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-ink text-gray-100 flex flex-col">
-      <Header user={user} />
+      <Header user={user} onIrAMaterias={() => irA('materias')} />
 
       <NavMenu
         vista={vista}
