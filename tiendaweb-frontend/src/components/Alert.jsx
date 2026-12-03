@@ -1,4 +1,26 @@
-function Alert({ tipo, mensaje }) {
+import { useEffect } from 'react'
+
+// Éxito y error se leen y luego se van. El aviso informativo se queda,
+// porque explica la pantalla y no es un resultado de una acción.
+const TIEMPO_AVISO = 5000
+
+function Alert({ tipo, mensaje, onCerrar }) {
+  const esTemporal = tipo === 'exito' || tipo === 'error'
+
+  useEffect(() => {
+    if (!mensaje || !esTemporal || !onCerrar) {
+      return
+    }
+
+    const id = setTimeout(() => {
+      onCerrar('')
+    }, TIEMPO_AVISO)
+
+    return () => {
+      clearTimeout(id)
+    }
+  }, [mensaje, esTemporal, onCerrar])
+
   if (!mensaje) {
     return null
   }

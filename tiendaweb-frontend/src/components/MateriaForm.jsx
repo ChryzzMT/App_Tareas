@@ -99,7 +99,7 @@ function MateriaForm({ user, editingMateria, onSaved, onCancel }) {
         {editingMateria ? 'Editar materia' : 'Nueva materia'}
       </h2>
 
-      <Alert tipo="error" mensaje={error} />
+      <Alert tipo="error" mensaje={error} onCerrar={setError} />
 
       <form className="grid gap-4" onSubmit={handleSubmit}>
         <div>

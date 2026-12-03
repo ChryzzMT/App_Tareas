@@ -86,7 +86,7 @@ function RegisterForm({ onCreated, onGoLogin }) {
         La contraseña debe tener entre 8 y 18 caracteres.
       </p>
 
-      <Alert tipo="error" mensaje={error} />
+      <Alert tipo="error" mensaje={error} onCerrar={setError} />
 
       <form className="grid gap-4" onSubmit={handleSubmit}>
         <div>

@@ -162,7 +162,7 @@ function TaskForm({ user, editingTask, onSaved, onCancel, onGoMaterias }) {
         <p className="text-proton-light mb-4">Cargando materias...</p>
       ) : null}
 
-      <Alert tipo="error" mensaje={error} />
+      <Alert tipo="error" mensaje={error} onCerrar={setError} />
 
       {!cargando && materias.length === 0 && !error ? (
         <div className="mb-5">

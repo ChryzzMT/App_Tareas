@@ -120,6 +120,7 @@ function App() {
     pantalla = (
       <LoginForm
         aviso={aviso}
+        onLimpiarAviso={setAviso}
         onLogin={ingresar}
         onGoRegister={() => irA('registro')}
       />
@@ -147,6 +148,7 @@ function App() {
         user={user}
         tarea={tareaActual}
         aviso={aviso}
+        onLimpiarAviso={setAviso}
         onCreate={() => irA('subtarea-form')}
         onBack={() => irA('tareas')}
       />
@@ -165,6 +167,7 @@ function App() {
       <MateriaList
         user={user}
         aviso={aviso}
+        onLimpiarAviso={setAviso}
         onCreate={nuevaMateria}
         onEdit={editarMateria}
       />
@@ -187,6 +190,7 @@ function App() {
       <TaskList
         user={user}
         aviso={aviso}
+        onLimpiarAviso={setAviso}
         onCreate={nuevaTarea}
         onEdit={editarTarea}
         onOpenSubtasks={verSubtareas}
