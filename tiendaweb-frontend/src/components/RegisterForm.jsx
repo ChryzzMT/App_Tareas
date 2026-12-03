@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { apiEnviar, mensajeDeError } from '../data/api'
 import Alert from './Alert'
+import FilaTitulo from './FilaTitulo'
 
 function correoValido(correo) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)
 }
 
-function RegisterForm({ onCreated, onGoLogin }) {
+function RegisterForm({ menu, onCreated, onGoLogin }) {
   const [form, setForm] = useState({
     nombre: '',
     email: '',
@@ -78,13 +79,11 @@ function RegisterForm({ onCreated, onGoLogin }) {
 
   return (
     <section className="bg-panel border border-line rounded-xl p-6 max-w-md mx-auto">
-      <h2 className="text-xl font-bold text-white mb-2">
-        Crear cuenta
-      </h2>
-
-      <p className="text-gray-400 mb-5">
-        La contraseña debe tener entre 8 y 18 caracteres.
-      </p>
+      <FilaTitulo titulo="Crear cuenta" menu={menu} chico>
+        <p className="text-gray-400 mt-2 mb-5">
+          La contraseña debe tener entre 8 y 18 caracteres.
+        </p>
+      </FilaTitulo>
 
       <Alert tipo="error" mensaje={error} onCerrar={setError} />
 

@@ -16,6 +16,26 @@ function Dibujo({ children, clase }) {
   )
 }
 
+export function IconoCheck({ clase }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 32 32"
+      fill="none"
+      className={clase || 'block h-full w-full'}
+      aria-hidden="true"
+    >
+      <path
+        d="M8 17.2 13.2 22.2 24 10"
+        stroke="currentColor"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 export function IconoMenu({ clase }) {
   return (
     <Dibujo clase={clase}>

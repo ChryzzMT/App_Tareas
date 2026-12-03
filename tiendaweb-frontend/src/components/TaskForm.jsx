@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { apiEnviar, apiGet, comoLista, mensajeDeError } from '../data/api'
 import { aFechaInput } from '../data/fechas'
 import Alert from './Alert'
+import FilaTitulo from './FilaTitulo'
 
 const FORMULARIO_VACIO = {
   idTarea: 0,
@@ -33,7 +34,7 @@ function datosDeTarea(tarea) {
   }
 }
 
-function TaskForm({ user, editingTask, onSaved, onCancel, onGoMaterias }) {
+function TaskForm({ user, menu, editingTask, onSaved, onCancel, onGoMaterias }) {
   const clave = editingTask ? editingTask.idTarea : 0
   const [claveVista, setClaveVista] = useState(clave)
   const [form, setForm] = useState(() => datosDeTarea(editingTask))
@@ -154,9 +155,13 @@ function TaskForm({ user, editingTask, onSaved, onCancel, onGoMaterias }) {
 
   return (
     <section className="bg-panel border border-line rounded-xl p-6">
-      <h2 className="text-xl font-bold text-white mb-5">
-        {editingTask ? 'Editar tarea' : 'Nueva tarea'}
-      </h2>
+      <div className="mb-5">
+        <FilaTitulo
+          titulo={editingTask ? 'Editar tarea' : 'Nueva tarea'}
+          menu={menu}
+          chico
+        />
+      </div>
 
       {cargando ? (
         <p className="text-proton-light mb-4">Cargando materias...</p>

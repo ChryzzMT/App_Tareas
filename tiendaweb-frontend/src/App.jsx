@@ -38,10 +38,20 @@ function App() {
   const [aviso, setAviso] = useState('')
   const [tareaActual, setTareaActual] = useState(null)
   const [materiaActual, setMateriaActual] = useState(null)
+  const [menuAbierto, setMenuAbierto] = useState(false)
+
+  function cambiarVista(destino) {
+    setMenuAbierto(false)
+    setVista(destino)
+  }
 
   function irA(destino) {
     setAviso('')
-    setVista(destino)
+    cambiarVista(destino)
+  }
+
+  function alternarMenu() {
+    setMenuAbierto(!menuAbierto)
   }
 
   function ingresar(usuario) {
@@ -49,7 +59,7 @@ function App() {
     localStorage.setItem('usuarioNombre', usuario.nombre)
     setUser(usuario)
     setAviso('')
-    setVista('tareas')
+    cambiarVista('tareas')
   }
 
   function cerrarSesion() {
@@ -59,59 +69,68 @@ function App() {
     setTareaActual(null)
     setMateriaActual(null)
     setAviso('')
-    setVista('login')
+    cambiarVista('login')
   }
 
   function cuentaCreada() {
     setAviso('Tu cuenta fue creada. Ahora inicia sesión con esos datos.')
-    setVista('login')
+    cambiarVista('login')
   }
 
   function nuevaTarea() {
     setTareaActual(null)
     setAviso('')
-    setVista('tarea-form')
+    cambiarVista('tarea-form')
   }
 
   function editarTarea(tarea) {
     setTareaActual(tarea)
     setAviso('')
-    setVista('tarea-form')
+    cambiarVista('tarea-form')
   }
 
   function tareaGuardada(mensaje) {
     setTareaActual(null)
     setAviso(mensaje)
-    setVista('tareas')
+    cambiarVista('tareas')
   }
 
   function verSubtareas(tarea) {
     setTareaActual(tarea)
     setAviso('')
-    setVista('subtareas')
+    cambiarVista('subtareas')
   }
 
   function subtareaGuardada(mensaje) {
     setAviso(mensaje)
-    setVista('subtareas')
+    cambiarVista('subtareas')
   }
 
   function nuevaMateria() {
     setMateriaActual(null)
     setAviso('')
-    setVista('materia-form')
+    cambiarVista('materia-form')
   }
 
   function editarMateria(materia) {
     setMateriaActual(materia)
     setAviso('')
-    setVista('materia-form')
+    cambiarVista('materia-form')
   }
 
   function materiaGuardada(mensaje) {
     setMateriaActual(null)
     setAviso(mensaje)
-    setVista('materias')
+    cambiarVista('materias')
+  }
+
+  const menu = {
+    abierto: menuAbierto,
+    alternar: alternarMenu,
+    vista: vista,
+    user: user,
+    onNavigate: irA,
+    onLogout: cerrarSesion
   }
 
   let pantalla
@@ -120,6 +139,7 @@ function App() {
     pantalla = (
       <LoginForm
         aviso={aviso}
+        menu={menu}
         onLimpiarAviso={setAviso}
         onLogin={ingresar}
         onGoRegister={() => irA('registro')}
@@ -128,6 +148,7 @@ function App() {
   } else if (vista === 'registro') {
     pantalla = (
       <RegisterForm
+        menu={menu}
         onCreated={cuentaCreada}
         onGoLogin={() => irA('login')}
       />
@@ -136,6 +157,7 @@ function App() {
     pantalla = (
       <TaskForm
         user={user}
+        menu={menu}
         editingTask={tareaActual}
         onSaved={tareaGuardada}
         onCancel={() => irA('tareas')}
@@ -146,6 +168,7 @@ function App() {
     pantalla = (
       <SubtaskList
         user={user}
+        menu={menu}
         tarea={tareaActual}
         aviso={aviso}
         onLimpiarAviso={setAviso}
@@ -157,6 +180,7 @@ function App() {
     pantalla = (
       <SubtaskForm
         user={user}
+        menu={menu}
         tarea={tareaActual}
         onSaved={subtareaGuardada}
         onCancel={() => irA('subtareas')}
@@ -166,6 +190,7 @@ function App() {
     pantalla = (
       <MateriaList
         user={user}
+        menu={menu}
         aviso={aviso}
         onLimpiarAviso={setAviso}
         onCreate={nuevaMateria}
@@ -176,19 +201,21 @@ function App() {
     pantalla = (
       <MateriaForm
         user={user}
+        menu={menu}
         editingMateria={materiaActual}
         onSaved={materiaGuardada}
         onCancel={() => irA('materias')}
       />
     )
   } else if (vista === 'calendario') {
-    pantalla = <CalendarView user={user} />
+    pantalla = <CalendarView user={user} menu={menu} />
   } else if (vista === 'matriz') {
-    pantalla = <MatrixView user={user} />
+    pantalla = <MatrixView user={user} menu={menu} />
   } else {
     pantalla = (
       <TaskList
         user={user}
+        menu={menu}
         aviso={aviso}
         onLimpiarAviso={setAviso}
         onCreate={nuevaTarea}

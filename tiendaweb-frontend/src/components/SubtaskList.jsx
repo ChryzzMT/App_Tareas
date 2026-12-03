@@ -3,6 +3,7 @@ import { apiEnviar, apiGet, comoLista, mensajeDeError } from '../data/api'
 import Alert from './Alert'
 import Buscador from './Buscador'
 import EmptyState from './EmptyState'
+import FilaTitulo from './FilaTitulo'
 import SubtaskCard from './SubtaskCard'
 
 function filtrarSubtareas(subtareas, busqueda) {
@@ -17,7 +18,7 @@ function filtrarSubtareas(subtareas, busqueda) {
   })
 }
 
-function SubtaskList({ user, tarea, aviso, onLimpiarAviso, onCreate, onBack }) {
+function SubtaskList({ user, menu, tarea, aviso, onLimpiarAviso, onCreate, onBack }) {
   const [subtareas, setSubtareas] = useState([])
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState('')
@@ -90,14 +91,11 @@ function SubtaskList({ user, tarea, aviso, onLimpiarAviso, onCreate, onBack }) {
       </button>
 
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <div>
-          <h2 className="text-2xl font-bold text-white">
-            Subtareas
-          </h2>
+        <FilaTitulo titulo="Subtareas" menu={menu}>
           <p className="text-gray-400 mt-1">
             De la tarea: {tarea.titulo || 'Sin título'}
           </p>
-        </div>
+        </FilaTitulo>
 
         <button
           type="button"

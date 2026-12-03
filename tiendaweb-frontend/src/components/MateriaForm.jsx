@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { apiEnviar, mensajeDeError } from '../data/api'
 import Alert from './Alert'
+import FilaTitulo from './FilaTitulo'
 
 const PRIORIDADES = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
 
@@ -24,7 +25,7 @@ function datosDeMateria(materia, idUsuario) {
   }
 }
 
-function MateriaForm({ user, editingMateria, onSaved, onCancel }) {
+function MateriaForm({ user, menu, editingMateria, onSaved, onCancel }) {
   const clave = editingMateria ? editingMateria.idMateria : 0
   const [claveVista, setClaveVista] = useState(clave)
   const [form, setForm] = useState(() => datosDeMateria(editingMateria, user.idUsuario))
@@ -95,9 +96,13 @@ function MateriaForm({ user, editingMateria, onSaved, onCancel }) {
 
   return (
     <section className="bg-panel border border-line rounded-xl p-6 max-w-xl">
-      <h2 className="text-xl font-bold text-white mb-5">
-        {editingMateria ? 'Editar materia' : 'Nueva materia'}
-      </h2>
+      <div className="mb-5">
+        <FilaTitulo
+          titulo={editingMateria ? 'Editar materia' : 'Nueva materia'}
+          menu={menu}
+          chico
+        />
+      </div>
 
       <Alert tipo="error" mensaje={error} onCerrar={setError} />
 

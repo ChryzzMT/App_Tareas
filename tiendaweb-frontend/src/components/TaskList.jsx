@@ -3,6 +3,7 @@ import { apiEnviar, apiGet, comoLista, mensajeDeError } from '../data/api'
 import Alert from './Alert'
 import Buscador from './Buscador'
 import EmptyState from './EmptyState'
+import FilaTitulo from './FilaTitulo'
 import TaskCard from './TaskCard'
 
 function nombreDeMateria(tarea, materias) {
@@ -38,7 +39,7 @@ function filtrarTareas(tareas, busqueda, materias) {
   })
 }
 
-function TaskList({ user, aviso, onLimpiarAviso, onCreate, onEdit, onOpenSubtasks }) {
+function TaskList({ user, menu, aviso, onLimpiarAviso, onCreate, onEdit, onOpenSubtasks }) {
   const [pendientes, setPendientes] = useState([])
   const [completadas, setCompletadas] = useState([])
   const [vencidas, setVencidas] = useState([])
@@ -189,14 +190,11 @@ function TaskList({ user, aviso, onLimpiarAviso, onCreate, onEdit, onOpenSubtask
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <div>
-          <h2 className="text-2xl font-bold text-white">
-            Mis tareas
-          </h2>
+        <FilaTitulo titulo="Mis tareas" menu={menu}>
           <p className="text-gray-400 mt-1">
             Pendientes, completadas y vencidas de tu cuenta.
           </p>
-        </div>
+        </FilaTitulo>
 
         <button
           type="button"

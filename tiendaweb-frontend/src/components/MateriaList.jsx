@@ -3,6 +3,7 @@ import { apiEnviar, apiGet, comoLista, mensajeDeError } from '../data/api'
 import Alert from './Alert'
 import Buscador from './Buscador'
 import EmptyState from './EmptyState'
+import FilaTitulo from './FilaTitulo'
 import MateriaCard from './MateriaCard'
 
 function filtrarMaterias(materias, busqueda) {
@@ -20,7 +21,7 @@ function filtrarMaterias(materias, busqueda) {
   })
 }
 
-function MateriaList({ user, aviso, onLimpiarAviso, onCreate, onEdit }) {
+function MateriaList({ user, menu, aviso, onLimpiarAviso, onCreate, onEdit }) {
   const [materias, setMaterias] = useState([])
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState('')
@@ -89,14 +90,11 @@ function MateriaList({ user, aviso, onLimpiarAviso, onCreate, onEdit }) {
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <div>
-          <h2 className="text-2xl font-bold text-white">
-            Materias
-          </h2>
+        <FilaTitulo titulo="Materias" menu={menu}>
           <p className="text-gray-400 mt-1">
             La prioridad va de 1 (baja) a 10 (alta) y se usa en la matriz.
           </p>
-        </div>
+        </FilaTitulo>
 
         <button
           type="button"
