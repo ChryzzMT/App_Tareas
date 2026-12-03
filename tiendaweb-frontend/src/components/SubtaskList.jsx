@@ -1,15 +1,29 @@
 import { useEffect, useState } from 'react'
 import { apiEnviar, apiGet, comoLista, mensajeDeError } from '../data/api'
 import Alert from './Alert'
+import Buscador from './Buscador'
 import EmptyState from './EmptyState'
 import SubtaskCard from './SubtaskCard'
 
-function SubtaskList({ user, tarea, aviso, onCreate, onBack }) {
+function filtrarSubtareas(subtareas, busqueda) {
+  const texto = busqueda.trim().toLowerCase()
+
+  if (texto === '') {
+    return subtareas
+  }
+
+  return subtareas.filter((subtarea) => {
+    return (subtarea.descripcion || '').toLowerCase().includes(texto)
+  })
+}
+
+function SubtaskList({ user, tarea, aviso, onLimpiarAviso, onCreate, onBack }) {
   const [subtareas, setSubtareas] = useState([])
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState('')
   const [mensajeOk, setMensajeOk] = useState('')
   const [recarga, setRecarga] = useState(0)
+  const [busqueda, setBusqueda] = useState('')
 
   useEffect(() => {
     let activo = true
@@ -45,6 +59,8 @@ function SubtaskList({ user, tarea, aviso, onCreate, onBack }) {
       activo = false
     }
   }, [user.idUsuario, tarea.idTarea, recarga])
+
+  const subtareasVisibles = filtrarSubtareas(subtareas, busqueda)
 
   async function eliminar(subtarea) {
     setError('')
@@ -92,11 +108,17 @@ function SubtaskList({ user, tarea, aviso, onCreate, onBack }) {
         </button>
       </div>
 
+      <Buscador
+        valor={busqueda}
+        onChange={setBusqueda}
+        placeholder="Descripción de la subtarea"
+      />
+
       {cargando ? <p className="text-proton-light mb-4">Cargando subtareas...</p> : null}
 
-      <Alert tipo="exito" mensaje={aviso} />
-      <Alert tipo="exito" mensaje={mensajeOk} />
-      <Alert tipo="error" mensaje={error} />
+      <Alert tipo="exito" mensaje={aviso} onCerrar={onLimpiarAviso} />
+      <Alert tipo="exito" mensaje={mensajeOk} onCerrar={setMensajeOk} />
+      <Alert tipo="error" mensaje={error} onCerrar={setError} />
 
       {!cargando && !error && subtareas.length === 0 ? (
         <EmptyState
@@ -105,9 +127,16 @@ function SubtaskList({ user, tarea, aviso, onCreate, onBack }) {
         />
       ) : null}
 
-      {subtareas.length > 0 ? (
+      {!cargando && !error && subtareas.length > 0 && subtareasVisibles.length === 0 ? (
+        <EmptyState
+          titulo="Sin coincidencias"
+          texto={'No hay resultados para "' + busqueda.trim() + '".'}
+        />
+      ) : null}
+
+      {subtareasVisibles.length > 0 ? (
         <div className="grid gap-5">
-          {subtareas.map((subtarea) => (
+          {subtareasVisibles.map((subtarea) => (
             <SubtaskCard
               key={subtarea.idsubtarea}
               subtarea={subtarea}

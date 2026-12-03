@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { apiEnviar, apiGet, comoLista, mensajeDeError } from '../data/api'
 import Alert from './Alert'
+import Buscador from './Buscador'
 import EmptyState from './EmptyState'
 import TaskCard from './TaskCard'
 
@@ -18,7 +19,26 @@ function nombreDeMateria(tarea, materias) {
   return 'Sin materia'
 }
 
-function TaskList({ user, aviso, onCreate, onEdit, onOpenSubtasks }) {
+function filtrarTareas(tareas, busqueda, materias) {
+  const texto = busqueda.trim().toLowerCase()
+
+  if (texto === '') {
+    return tareas
+  }
+
+  return tareas.filter((tarea) => {
+    const contenido = [
+      tarea.titulo || '',
+      tarea.descripcion || '',
+      tarea.estado || '',
+      nombreDeMateria(tarea, materias)
+    ].join(' ').toLowerCase()
+
+    return contenido.includes(texto)
+  })
+}
+
+function TaskList({ user, aviso, onLimpiarAviso, onCreate, onEdit, onOpenSubtasks }) {
   const [pendientes, setPendientes] = useState([])
   const [completadas, setCompletadas] = useState([])
   const [vencidas, setVencidas] = useState([])
@@ -27,6 +47,7 @@ function TaskList({ user, aviso, onCreate, onEdit, onOpenSubtasks }) {
   const [error, setError] = useState('')
   const [mensajeOk, setMensajeOk] = useState('')
   const [recarga, setRecarga] = useState(0)
+  const [busqueda, setBusqueda] = useState('')
 
   useEffect(() => {
     let activo = true
@@ -109,7 +130,18 @@ function TaskList({ user, aviso, onCreate, onEdit, onOpenSubtasks }) {
     }
   }
 
+  const pendientesVisibles = filtrarTareas(pendientes, busqueda, materias)
+  const completadasVisibles = filtrarTareas(completadas, busqueda, materias)
+  const vencidasVisibles = filtrarTareas(vencidas, busqueda, materias)
+  const buscando = busqueda.trim() !== ''
+  const hayTareas = pendientes.length + completadas.length + vencidas.length > 0
+  const hayVisibles = pendientesVisibles.length + completadasVisibles.length + vencidasVisibles.length > 0
+
   function renderGrupo(titulo, ayuda, tareas, textoCompletar) {
+    if (buscando && tareas.length === 0) {
+      return null
+    }
+
     return (
       <section className="mb-10">
         <div className="flex items-center justify-between mb-4">
@@ -175,6 +207,12 @@ function TaskList({ user, aviso, onCreate, onEdit, onOpenSubtasks }) {
         </button>
       </div>
 
+      <Buscador
+        valor={busqueda}
+        onChange={setBusqueda}
+        placeholder="Título, materia o descripción"
+      />
+
       {cargando ? (
         <p className="text-proton-light mb-4">
           {pendientes.length === 0 && completadas.length === 0 && vencidas.length === 0
@@ -183,31 +221,40 @@ function TaskList({ user, aviso, onCreate, onEdit, onOpenSubtasks }) {
         </p>
       ) : null}
 
-      <Alert tipo="exito" mensaje={aviso} />
-      <Alert tipo="exito" mensaje={mensajeOk} />
-      <Alert tipo="error" mensaje={error} />
+      <Alert tipo="exito" mensaje={aviso} onCerrar={onLimpiarAviso} />
+      <Alert tipo="exito" mensaje={mensajeOk} onCerrar={setMensajeOk} />
+      <Alert tipo="error" mensaje={error} onCerrar={setError} />
 
-      {(!error || pendientes.length + completadas.length + vencidas.length > 0) ? (
+      {(!error || hayTareas) ? (
         <>
-          {renderGrupo(
-            'Tareas pendientes',
-            'Entregas que todavía están a tiempo.',
-            pendientes,
-            'Marcar completada'
-          )}
+          {buscando && !hayVisibles && !cargando ? (
+            <EmptyState
+              titulo="Sin coincidencias"
+              texto={'No hay resultados para "' + busqueda.trim() + '".'}
+            />
+          ) : (
+            <>
+              {renderGrupo(
+                'Tareas pendientes',
+                'Entregas que todavía están a tiempo.',
+                pendientesVisibles,
+                'Marcar completada'
+              )}
 
-          {renderGrupo(
-            'Tareas completadas',
-            'Las que ya marcaste como terminadas.',
-            completadas,
-            'Desmarcar'
-          )}
+              {renderGrupo(
+                'Tareas completadas',
+                'Las que ya marcaste como terminadas.',
+                completadasVisibles,
+                'Desmarcar'
+              )}
 
-          {renderGrupo(
-            'Tareas vencidas',
-            'La fecha ya pasó o el estado es vencida.',
-            vencidas,
-            'Cambiar a pendiente'
+              {renderGrupo(
+                'Tareas vencidas',
+                'La fecha ya pasó o el estado es vencida.',
+                vencidasVisibles,
+                'Cambiar a pendiente'
+              )}
+            </>
           )}
         </>
       ) : null}

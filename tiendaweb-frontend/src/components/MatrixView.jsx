@@ -86,7 +86,7 @@ function MatrixView({ user }) {
 
       {cargando ? <p className="text-proton-light mb-4">Calculando la matriz...</p> : null}
 
-      <Alert tipo="error" mensaje={error} />
+      <Alert tipo="error" mensaje={error} onCerrar={setError} />
 
       <div className="grid gap-4 md:grid-cols-2">
         <Quadrant

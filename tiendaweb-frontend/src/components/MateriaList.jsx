@@ -1,15 +1,32 @@
 import { useEffect, useState } from 'react'
 import { apiEnviar, apiGet, comoLista, mensajeDeError } from '../data/api'
 import Alert from './Alert'
+import Buscador from './Buscador'
 import EmptyState from './EmptyState'
 import MateriaCard from './MateriaCard'
 
-function MateriaList({ user, aviso, onCreate, onEdit }) {
+function filtrarMaterias(materias, busqueda) {
+  const texto = busqueda.trim().toLowerCase()
+
+  if (texto === '') {
+    return materias
+  }
+
+  return materias.filter((materia) => {
+    const nombre = (materia.nombreMateria || '').toLowerCase()
+    const prioridad = String(materia.prioridadMateria ?? '')
+
+    return nombre.includes(texto) || prioridad.includes(texto)
+  })
+}
+
+function MateriaList({ user, aviso, onLimpiarAviso, onCreate, onEdit }) {
   const [materias, setMaterias] = useState([])
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState('')
   const [mensajeOk, setMensajeOk] = useState('')
   const [recarga, setRecarga] = useState(0)
+  const [busqueda, setBusqueda] = useState('')
 
   useEffect(() => {
     let activo = true
@@ -44,6 +61,8 @@ function MateriaList({ user, aviso, onCreate, onEdit }) {
       activo = false
     }
   }, [user.idUsuario, recarga])
+
+  const materiasVisibles = filtrarMaterias(materias, busqueda)
 
   async function eliminar(materia) {
     if (!materia.nombreMateria) {
@@ -88,11 +107,17 @@ function MateriaList({ user, aviso, onCreate, onEdit }) {
         </button>
       </div>
 
+      <Buscador
+        valor={busqueda}
+        onChange={setBusqueda}
+        placeholder="Nombre o prioridad"
+      />
+
       {cargando ? <p className="text-proton-light mb-4">Cargando materias...</p> : null}
 
-      <Alert tipo="exito" mensaje={aviso} />
-      <Alert tipo="exito" mensaje={mensajeOk} />
-      <Alert tipo="error" mensaje={error} />
+      <Alert tipo="exito" mensaje={aviso} onCerrar={onLimpiarAviso} />
+      <Alert tipo="exito" mensaje={mensajeOk} onCerrar={setMensajeOk} />
+      <Alert tipo="error" mensaje={error} onCerrar={setError} />
 
       {!cargando && !error && materias.length === 0 ? (
         <EmptyState
@@ -101,9 +126,16 @@ function MateriaList({ user, aviso, onCreate, onEdit }) {
         />
       ) : null}
 
-      {materias.length > 0 ? (
+      {!cargando && !error && materias.length > 0 && materiasVisibles.length === 0 ? (
+        <EmptyState
+          titulo="Sin coincidencias"
+          texto={'No hay resultados para "' + busqueda.trim() + '".'}
+        />
+      ) : null}
+
+      {materiasVisibles.length > 0 ? (
         <div className="grid gap-5 md:grid-cols-2">
-          {materias.map((materia) => (
+          {materiasVisibles.map((materia) => (
             <MateriaCard
               key={materia.idMateria}
               materia={materia}

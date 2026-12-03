@@ -1,5 +1,7 @@
 import { useState } from 'react'
+import BotonAccion from './BotonAccion'
 import ConfirmDialog from './ConfirmDialog'
+import { IconoEditar, IconoEliminar } from './Iconos'
 
 function MateriaCard({ materia, onEdit, onDelete }) {
   const [pedirConfirmacion, setPedirConfirmacion] = useState(false)
@@ -29,21 +31,19 @@ function MateriaCard({ materia, onEdit, onDelete }) {
       </div>
 
       <div className="flex flex-wrap gap-3 mt-6">
-        <button
-          type="button"
+        <BotonAccion
+          etiqueta="Editar"
+          icono={<IconoEditar />}
           onClick={onEdit}
-          className="bg-proton text-white px-4 py-2 rounded-lg hover:bg-proton-dark transition"
-        >
-          Editar
-        </button>
+          clase="bg-proton text-white hover:bg-proton-dark"
+        />
 
-        <button
-          type="button"
+        <BotonAccion
+          etiqueta="Eliminar"
+          icono={<IconoEliminar />}
           onClick={() => setPedirConfirmacion(true)}
-          className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition"
-        >
-          Eliminar
-        </button>
+          clase="bg-red-600 text-white hover:bg-red-700"
+        />
       </div>
 
       {pedirConfirmacion && (

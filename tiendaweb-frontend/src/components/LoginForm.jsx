@@ -6,7 +6,7 @@ function correoValido(correo) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)
 }
 
-function LoginForm({ aviso, onLogin, onGoRegister }) {
+function LoginForm({ aviso, onLimpiarAviso, onLogin, onGoRegister }) {
   const [form, setForm] = useState({
     email: '',
     contrasena: ''
@@ -81,8 +81,8 @@ function LoginForm({ aviso, onLogin, onGoRegister }) {
         Usa el correo y la contraseña de tu cuenta.
       </p>
 
-      <Alert tipo="exito" mensaje={aviso} />
-      <Alert tipo="error" mensaje={error} />
+      <Alert tipo="exito" mensaje={aviso} onCerrar={onLimpiarAviso} />
+      <Alert tipo="error" mensaje={error} onCerrar={setError} />
 
       <form className="grid gap-4" onSubmit={handleSubmit}>
         <div>

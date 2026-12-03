@@ -1,5 +1,7 @@
 import { useState } from 'react'
+import BotonAccion from './BotonAccion'
 import ConfirmDialog from './ConfirmDialog'
+import { IconoEliminar } from './Iconos'
 
 function SubtaskCard({ subtarea, tituloTarea, onDelete }) {
   const [pedirConfirmacion, setPedirConfirmacion] = useState(false)
@@ -25,13 +27,12 @@ function SubtaskCard({ subtarea, tituloTarea, onDelete }) {
       </p>
 
       <div className="flex gap-3 mt-6">
-        <button
-          type="button"
+        <BotonAccion
+          etiqueta="Eliminar"
+          icono={<IconoEliminar />}
           onClick={() => setPedirConfirmacion(true)}
-          className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition"
-        >
-          Eliminar
-        </button>
+          clase="bg-red-600 text-white hover:bg-red-700"
+        />
       </div>
 
       {pedirConfirmacion && (

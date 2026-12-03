@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { formatearFecha } from '../data/fechas'
+import BotonAccion from './BotonAccion'
 import ConfirmDialog from './ConfirmDialog'
+import { IconoDeshacer, IconoEditar, IconoEliminar, IconoListo, IconoSubtareas } from './Iconos'
 
 function claseEstado(estado) {
   const texto = (estado || '').toLowerCase()
@@ -22,6 +24,16 @@ function claseEstado(estado) {
   }
 
   return 'bg-white/10 text-gray-300'
+}
+
+function iconoCompletar(texto) {
+  const normalizado = (texto || '').toLowerCase()
+
+  if (normalizado.includes('desmarcar') || normalizado.includes('pendiente')) {
+    return <IconoDeshacer />
+  }
+
+  return <IconoListo />
 }
 
 function TaskCard({
@@ -79,37 +91,33 @@ function TaskCard({
       </div>
 
       <div className="flex flex-wrap gap-3 mt-6">
-        <button
-          type="button"
+        <BotonAccion
+          etiqueta="Ver subtareas"
+          icono={<IconoSubtareas />}
           onClick={onOpenSubtasks}
-          className="border border-proton-blue text-proton-blue px-4 py-2 rounded-lg hover:bg-proton-blue/10 transition"
-        >
-          Ver subtareas
-        </button>
+          clase="border border-proton-blue text-proton-blue hover:bg-proton-blue/10"
+        />
 
-        <button
-          type="button"
+        <BotonAccion
+          etiqueta="Editar"
+          icono={<IconoEditar />}
           onClick={onEdit}
-          className="bg-proton text-white px-4 py-2 rounded-lg hover:bg-proton-dark transition"
-        >
-          Editar
-        </button>
+          clase="bg-proton text-white hover:bg-proton-dark"
+        />
 
-        <button
-          type="button"
+        <BotonAccion
+          etiqueta={textoCompletar}
+          icono={iconoCompletar(textoCompletar)}
           onClick={onComplete}
-          className="border border-line text-gray-200 px-4 py-2 rounded-lg hover:bg-white/5 transition"
-        >
-          {textoCompletar}
-        </button>
+          clase="border border-line text-gray-200 hover:bg-white/5"
+        />
 
-        <button
-          type="button"
+        <BotonAccion
+          etiqueta="Eliminar"
+          icono={<IconoEliminar />}
           onClick={handleDelete}
-          className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition"
-        >
-          Eliminar
-        </button>
+          clase="bg-red-600 text-white hover:bg-red-700"
+        />
       </div>
 
       {pedirConfirmacion && (

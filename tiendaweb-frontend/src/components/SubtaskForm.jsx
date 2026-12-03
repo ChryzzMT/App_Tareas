@@ -53,7 +53,7 @@ function SubtaskForm({ user, tarea, onSaved, onCancel }) {
         Tarea: {tarea.titulo || 'Sin título'}
       </p>
 
-      <Alert tipo="error" mensaje={error} />
+      <Alert tipo="error" mensaje={error} onCerrar={setError} />
 
       <form className="grid gap-4" onSubmit={handleSubmit}>
         <div>

@@ -110,7 +110,7 @@ function CalendarView({ user }) {
 
       {cargando ? <p className="text-proton-light mb-4">Cargando calendario...</p> : null}
 
-      <Alert tipo="error" mensaje={error} />
+      <Alert tipo="error" mensaje={error} onCerrar={setError} />
 
       <div className="grid grid-cols-7 gap-1 text-center text-xs sm:text-sm text-gray-400 mb-1">
         {['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map((nombre) => (
