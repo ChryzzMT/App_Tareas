@@ -6,7 +6,7 @@ No se usan Redux, React Query, React Router ni TypeScript. La navegación es un 
 
 ## Cómo correrlo
 
-El backend tiene que estar en `http://localhost:5056`.
+El backend tiene que estar en `http://localhost:5056`, o en la URL que pongas en `VITE_API_URL`.
 
 ```bash
 cd tiendaweb-frontend
@@ -16,7 +16,7 @@ npm run dev
 
 Abrir [http://localhost:4200](http://localhost:4200).
 
-Ese puerto es obligatorio: el CORS del backend ya permite solo `http://localhost:4200`. No se cambia el backend.
+Ese puerto es el origen que el CORS del backend permite por defecto (`http://localhost:4200`).
 
 ```bash
 npm run build
@@ -86,7 +86,7 @@ tiendaweb-frontend/
 | Reconocer en vez de recordar | El menú muestra las secciones. Las etiquetas dicen el tamaño permitido (“3 a 80 caracteres”). |
 | Flexibilidad | Atajos no hacen falta en este alcance; sí hay una vía clara para cada acción (crear, editar, volver). |
 | Diseño estético y minimalista | Una tarea por tarjeta, tres grupos, matriz de cuatro cuadrantes. Sin información de más. |
-| Recuperación ante errores | Mensajes concretos (“El correo o la contraseña son incorrectos”, “La contraseña debe tener entre 8 y 18 caracteres”) y, si el backend no responde, se indica el puerto 5056. |
+| Recuperación ante errores | Mensajes concretos (“El correo o la contraseña son incorrectos”, “La contraseña debe tener entre 8 y 18 caracteres”) y, si el backend no responde, se pide revisar la conexión. |
 | Ayuda y documentación | Pistas cortas bajo prioridad, peso y estado. Este README. |
 
 ## API que consume
