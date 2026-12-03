@@ -2,7 +2,7 @@
 // Es el reemplazo simple de ApiClient (get, post, put, delete).
 // Se usa fetch, que viene con el navegador: no hace falta axios.
 
-export const API_URL = 'http://localhost:5056'
+export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5056'
 
 async function leerRespuesta(respuesta) {
   if (!respuesta.ok) {
@@ -53,5 +53,5 @@ export function mensajeDeError(error) {
     return error.message + ' Inténtalo de nuevo.'
   }
 
-  return 'No se pudo conectar con el servidor. Revisa que el backend esté encendido en http://localhost:5056.'
+  return 'No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.'
 }
