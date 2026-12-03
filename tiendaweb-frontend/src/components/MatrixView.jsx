@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { apiEnviar, apiGet, comoLista, mensajeDeError } from '../data/api'
 import Alert from './Alert'
+import FilaTitulo from './FilaTitulo'
 import Quadrant from './Quadrant'
 
 // Una clasificación mete cada tarea en un solo cuadrante, una vez.
@@ -23,7 +24,7 @@ function sinRepetidos(tareas) {
   return resultado
 }
 
-function MatrixView({ user }) {
+function MatrixView({ user, menu }) {
   const [oportunidades, setOportunidades] = useState([])
   const [gananciaRapida, setGananciaRapida] = useState([])
   const [menorGanancia, setMenorGanancia] = useState([])
@@ -75,14 +76,12 @@ function MatrixView({ user }) {
 
   return (
     <div>
-      <h2 className="text-2xl font-bold text-white">
-        Matriz de impacto y esfuerzo
-      </h2>
-
-      <p className="text-gray-400 mt-1 mb-6">
-        Solo entran las tareas activas cuya fecha todavía no pasó.
-        El cuadrante sale de la prioridad de la materia y del peso de la tarea.
-      </p>
+      <FilaTitulo titulo="Matriz de impacto y esfuerzo" menu={menu}>
+        <p className="text-gray-400 mt-1 mb-6">
+          Solo entran las tareas activas cuya fecha todavía no pasó.
+          El cuadrante sale de la prioridad de la materia y del peso de la tarea.
+        </p>
+      </FilaTitulo>
 
       {cargando ? <p className="text-proton-light mb-4">Calculando la matriz...</p> : null}
 

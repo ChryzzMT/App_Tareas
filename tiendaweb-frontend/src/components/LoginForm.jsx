@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { apiEnviar, apiGet, mensajeDeError } from '../data/api'
 import Alert from './Alert'
+import FilaTitulo from './FilaTitulo'
 
 function correoValido(correo) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)
 }
 
-function LoginForm({ aviso, onLimpiarAviso, onLogin, onGoRegister }) {
+function LoginForm({ aviso, menu, onLimpiarAviso, onLogin, onGoRegister }) {
   const [form, setForm] = useState({
     email: '',
     contrasena: ''
@@ -73,13 +74,11 @@ function LoginForm({ aviso, onLimpiarAviso, onLogin, onGoRegister }) {
 
   return (
     <section className="bg-panel border border-line rounded-xl p-6 max-w-md mx-auto">
-      <h2 className="text-xl font-bold text-white mb-2">
-        Iniciar sesión
-      </h2>
-
-      <p className="text-gray-400 mb-5">
-        Usa el correo y la contraseña de tu cuenta.
-      </p>
+      <FilaTitulo titulo="Iniciar sesión" menu={menu} chico>
+        <p className="text-gray-400 mt-2 mb-5">
+          Usa el correo y la contraseña de tu cuenta.
+        </p>
+      </FilaTitulo>
 
       <Alert tipo="exito" mensaje={aviso} onCerrar={onLimpiarAviso} />
       <Alert tipo="error" mensaje={error} onCerrar={setError} />

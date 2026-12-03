@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { IconoCerrar, IconoMenu } from './Iconos'
 
 const ENLACES = [
@@ -23,32 +22,10 @@ function estaActivo(vista, id) {
   return vista === id
 }
 
-function nombreSeccion(vista, user) {
-  if (!user) {
-    if (vista === 'registro') {
-      return 'Crear cuenta'
-    }
-
-    return 'Ingresar'
-  }
-
-  if (estaActivo(vista, 'materias')) {
-    return 'Materias'
-  }
-
-  if (vista === 'calendario') {
-    return 'Calendario'
-  }
-
-  if (vista === 'matriz') {
-    return 'Matriz'
-  }
-
-  return 'Tareas'
-}
-
-function claseEnlace(activo) {
-  const base = 'w-full md:w-auto px-4 py-2 rounded-lg text-left'
+function claseEnlace(activo, movil) {
+  const base = movil
+    ? 'w-full px-4 py-2 rounded-lg text-left'
+    : 'px-4 py-2 rounded-lg text-left'
 
   if (activo) {
     return base + ' bg-proton text-white'
@@ -57,91 +34,104 @@ function claseEnlace(activo) {
   return base + ' text-gray-300 hover:text-white hover:bg-white/5'
 }
 
-function NavMenu({ vista, user, onNavigate, onLogout }) {
-  const [abierto, setAbierto] = useState(false)
-
-  function navegar(destino) {
-    setAbierto(false)
-    onNavigate(destino)
-  }
-
-  function salir() {
-    setAbierto(false)
-    onLogout()
-  }
-
-  let clasePanel = 'hidden md:flex md:flex-row md:flex-wrap md:items-center gap-2'
-
-  if (abierto) {
-    clasePanel = 'flex flex-col gap-2 mt-3 border-t border-line pt-3 md:mt-0 md:flex-row md:flex-wrap md:items-center md:border-0 md:pt-0'
-  }
+function Enlaces({ vista, user, onNavigate, onLogout, movil }) {
+  const claseSalir = movil
+    ? 'w-full border border-line text-gray-200 px-4 py-2 rounded-lg text-left hover:bg-white/5 transition'
+    : 'ml-auto border border-line text-gray-200 px-4 py-2 rounded-lg text-left hover:bg-white/5 transition'
 
   return (
-    <nav className="bg-ink border-b border-line">
-      <div className="max-w-5xl mx-auto px-6 py-3">
-        <div className="flex items-center justify-between gap-3 md:hidden">
-          <p className="text-sm text-gray-300">
-            <span className="text-gray-500">Sección: </span>
-            <span className="font-medium text-white">{nombreSeccion(vista, user)}</span>
-          </p>
+    <>
+      {!user && (
+        <>
+          <button
+            type="button"
+            onClick={() => onNavigate('login')}
+            className={claseEnlace(vista === 'login', movil)}
+          >
+            Ingresar
+          </button>
 
           <button
             type="button"
-            aria-expanded={abierto}
-            aria-controls="menu-principal"
-            aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'}
-            onClick={() => setAbierto(!abierto)}
-            className="border border-proton text-proton-light p-2 rounded-lg"
+            onClick={() => onNavigate('registro')}
+            className={claseEnlace(vista === 'registro', movil)}
           >
-            {abierto
-              ? <IconoCerrar clase="h-6 w-6" />
-              : <IconoMenu clase="h-6 w-6" />}
+            Crear cuenta
           </button>
-        </div>
+        </>
+      )}
 
-        <div id="menu-principal" className={clasePanel}>
-          {!user && (
-            <>
-              <button
-                type="button"
-                onClick={() => navegar('login')}
-                className={claseEnlace(vista === 'login')}
-              >
-                Ingresar
-              </button>
+      {user && ENLACES.map((enlace) => (
+        <button
+          key={enlace.id}
+          type="button"
+          aria-current={estaActivo(vista, enlace.id) ? 'page' : undefined}
+          onClick={() => onNavigate(enlace.id)}
+          className={claseEnlace(estaActivo(vista, enlace.id), movil)}
+        >
+          {enlace.texto}
+        </button>
+      ))}
 
-              <button
-                type="button"
-                onClick={() => navegar('registro')}
-                className={claseEnlace(vista === 'registro')}
-              >
-                Crear cuenta
-              </button>
-            </>
-          )}
+      {user && (
+        <button
+          type="button"
+          onClick={onLogout}
+          className={claseSalir}
+        >
+          Cerrar sesión
+        </button>
+      )}
+    </>
+  )
+}
 
-          {user && ENLACES.map((enlace) => (
-            <button
-              key={enlace.id}
-              type="button"
-              aria-current={estaActivo(vista, enlace.id) ? 'page' : undefined}
-              onClick={() => navegar(enlace.id)}
-              className={claseEnlace(estaActivo(vista, enlace.id))}
-            >
-              {enlace.texto}
-            </button>
-          ))}
+export function BotonMenu({ menu }) {
+  return (
+    <button
+      type="button"
+      aria-expanded={menu.abierto}
+      aria-controls="menu-principal"
+      aria-label={menu.abierto ? 'Cerrar menú' : 'Abrir menú'}
+      onClick={menu.alternar}
+      className="md:hidden shrink-0 border border-proton text-proton-light p-2 rounded-lg"
+    >
+      {menu.abierto
+        ? <IconoCerrar clase="h-6 w-6" />
+        : <IconoMenu clase="h-6 w-6" />}
+    </button>
+  )
+}
 
-          {user && (
-            <button
-              type="button"
-              onClick={salir}
-              className="w-full md:w-auto md:ml-auto border border-line text-gray-200 px-4 py-2 rounded-lg text-left hover:bg-white/5 transition"
-            >
-              Cerrar sesión
-            </button>
-          )}
-        </div>
+export function MenuMovil({ menu }) {
+  const clase = menu.abierto
+    ? 'md:hidden flex flex-col gap-2 mt-3 border-t border-line pt-3'
+    : 'hidden'
+
+  return (
+    <div id="menu-principal" className={clase}>
+      <Enlaces
+        vista={menu.vista}
+        user={menu.user}
+        onNavigate={menu.onNavigate}
+        onLogout={menu.onLogout}
+        movil={true}
+      />
+    </div>
+  )
+}
+
+function NavMenu({ vista, user, onNavigate, onLogout }) {
+  return (
+    <nav className="hidden md:block bg-ink border-b border-line">
+      <div className="max-w-5xl mx-auto px-6 py-3 flex flex-wrap items-center gap-2">
+        <Enlaces
+          vista={vista}
+          user={user}
+          onNavigate={onNavigate}
+          onLogout={onLogout}
+          movil={false}
+        />
       </div>
     </nav>
   )

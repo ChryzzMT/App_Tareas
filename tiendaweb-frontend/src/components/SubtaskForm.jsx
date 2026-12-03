@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { apiEnviar, mensajeDeError } from '../data/api'
 import Alert from './Alert'
+import FilaTitulo from './FilaTitulo'
 
-function SubtaskForm({ user, tarea, onSaved, onCancel }) {
+function SubtaskForm({ user, menu, tarea, onSaved, onCancel }) {
   const [descripcion, setDescripcion] = useState('')
   const [error, setError] = useState('')
   const [guardando, setGuardando] = useState(false)
@@ -45,13 +46,11 @@ function SubtaskForm({ user, tarea, onSaved, onCancel }) {
 
   return (
     <section className="bg-panel border border-line rounded-xl p-6 max-w-xl">
-      <h2 className="text-xl font-bold text-white mb-2">
-        Nueva subtarea
-      </h2>
-
-      <p className="text-gray-400 mb-5">
-        Tarea: {tarea.titulo || 'Sin título'}
-      </p>
+      <FilaTitulo titulo="Nueva subtarea" menu={menu} chico>
+        <p className="text-gray-400 mt-2 mb-5">
+          Tarea: {tarea.titulo || 'Sin título'}
+        </p>
+      </FilaTitulo>
 
       <Alert tipo="error" mensaje={error} onCerrar={setError} />
 

@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react'
 import { apiEnviar, apiGet, mensajeDeError } from '../data/api'
 import { numeroDiaSemana } from '../data/fechas'
 import Alert from './Alert'
+import FilaTitulo from './FilaTitulo'
 
 const MESES = [
   'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
   'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
 ]
 
-function CalendarView({ user }) {
+function CalendarView({ user, menu }) {
   const hoy = new Date()
   const [mes, setMes] = useState(hoy.getMonth() + 1)
   const [anio, setAnio] = useState(hoy.getFullYear())
@@ -86,6 +87,10 @@ function CalendarView({ user }) {
 
   return (
     <div>
+      <div className="md:hidden mb-4">
+        <FilaTitulo titulo="Calendario" menu={menu} />
+      </div>
+
       <div className="flex items-center justify-between gap-3 mb-6">
         <button
           type="button"
