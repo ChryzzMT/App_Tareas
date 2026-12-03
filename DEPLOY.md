@@ -51,7 +51,7 @@ Deja `ASPNETCORE_ENVIRONMENT` en `Production`. En `Development` el sitio muestra
 
 En el plan gratis el despliegue no es automático al hacer push. Cada vez que quieras publicar, repite **Pull latest** y **Build & publish**. El servidor ejecuta `dotnet publish` y copia solo el resultado.
 
-Al arrancar, el backend ejecuta `EnsureCreated()` y crea las tablas si aún no existen. No hay migraciones.
+Al arrancar, el backend crea las tablas si aún no existen. No hay migraciones. Si un arranque anterior dejó solo algunas tablas y están vacías, las borra y las vuelve a crear. Las claves hacia `Usuario` no borran en cascada, para que SQL Server acepte el esquema.
 
 ## 4. HTTPS gratis por ticket de soporte
 
