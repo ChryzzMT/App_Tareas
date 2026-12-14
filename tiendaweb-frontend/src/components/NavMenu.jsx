@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { IconoCerrar, IconoMenu } from './Iconos'
 
 const ENLACES = [
@@ -106,6 +106,7 @@ export function BotonMenu({ menu, buttonRef }) {
 }
 
 export function MenuMovil({ menu, buttonRef }) {
+  const menuRef = useRef(null)
   const clase = menu.abierto
     ? 'md:hidden flex flex-col gap-2 mt-3 border-t border-line pt-3'
     : 'hidden'
@@ -115,6 +116,17 @@ export function MenuMovil({ menu, buttonRef }) {
       return undefined
     }
 
+    menuRef.current?.querySelector('button')?.focus()
+
+    function cerrarAlHacerClickFuera(event) {
+      if (
+        !menuRef.current?.contains(event.target)
+        && !buttonRef.current?.contains(event.target)
+      ) {
+        menu.cerrar()
+      }
+    }
+
     function cerrarConEscape(event) {
       if (event.key === 'Escape') {
         menu.cerrar()
@@ -122,15 +134,17 @@ export function MenuMovil({ menu, buttonRef }) {
       }
     }
 
+    document.addEventListener('pointerdown', cerrarAlHacerClickFuera)
     document.addEventListener('keydown', cerrarConEscape)
 
     return () => {
+      document.removeEventListener('pointerdown', cerrarAlHacerClickFuera)
       document.removeEventListener('keydown', cerrarConEscape)
     }
   }, [menu.abierto, menu.cerrar, buttonRef])
 
   return (
-    <div id="menu-principal" className={clase}>
+    <div id="menu-principal" ref={menuRef} className={clase}>
       <Enlaces
         vista={menu.vista}
         user={menu.user}
