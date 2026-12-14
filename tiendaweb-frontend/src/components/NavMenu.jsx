@@ -107,12 +107,13 @@ export function BotonMenu({ menu, buttonRef }) {
 
 export function MenuMovil({ menu, buttonRef }) {
   const menuRef = useRef(null)
-  const clase = menu.abierto
+  const { abierto, cerrar } = menu
+  const clase = abierto
     ? 'md:hidden flex flex-col gap-2 mt-3 border-t border-line pt-3'
     : 'hidden'
 
   useEffect(() => {
-    if (!menu.abierto) {
+    if (!abierto) {
       return undefined
     }
 
@@ -123,13 +124,13 @@ export function MenuMovil({ menu, buttonRef }) {
         !menuRef.current?.contains(event.target)
         && !buttonRef.current?.contains(event.target)
       ) {
-        menu.cerrar()
+        cerrar()
       }
     }
 
     function cerrarConEscape(event) {
       if (event.key === 'Escape') {
-        menu.cerrar()
+        cerrar()
         buttonRef.current?.focus()
       }
     }
@@ -141,7 +142,7 @@ export function MenuMovil({ menu, buttonRef }) {
       document.removeEventListener('pointerdown', cerrarAlHacerClickFuera)
       document.removeEventListener('keydown', cerrarConEscape)
     }
-  }, [menu.abierto, menu.cerrar, buttonRef])
+  }, [abierto, cerrar, buttonRef])
 
   return (
     <div id="menu-principal" ref={menuRef} className={clase}>
