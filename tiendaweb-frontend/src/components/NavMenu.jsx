@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { IconoCerrar, IconoMenu } from './Iconos'
 
 const ENLACES = [
@@ -86,9 +87,10 @@ function Enlaces({ vista, user, onNavigate, onLogout, movil }) {
   )
 }
 
-export function BotonMenu({ menu }) {
+export function BotonMenu({ menu, buttonRef }) {
   return (
     <button
+      ref={buttonRef}
       type="button"
       aria-expanded={menu.abierto}
       aria-controls="menu-principal"
@@ -103,10 +105,29 @@ export function BotonMenu({ menu }) {
   )
 }
 
-export function MenuMovil({ menu }) {
+export function MenuMovil({ menu, buttonRef }) {
   const clase = menu.abierto
     ? 'md:hidden flex flex-col gap-2 mt-3 border-t border-line pt-3'
     : 'hidden'
+
+  useEffect(() => {
+    if (!menu.abierto) {
+      return undefined
+    }
+
+    function cerrarConEscape(event) {
+      if (event.key === 'Escape') {
+        menu.cerrar()
+        buttonRef.current?.focus()
+      }
+    }
+
+    document.addEventListener('keydown', cerrarConEscape)
+
+    return () => {
+      document.removeEventListener('keydown', cerrarConEscape)
+    }
+  }, [menu.abierto, menu.cerrar, buttonRef])
 
   return (
     <div id="menu-principal" className={clase}>

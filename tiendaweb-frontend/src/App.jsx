@@ -54,6 +54,10 @@ function App() {
     setMenuAbierto((abierto) => !abierto)
   }
 
+  function cerrarMenu() {
+    setMenuAbierto(false)
+  }
+
   function ingresar(usuario) {
     localStorage.setItem('usuarioId', String(usuario.idUsuario))
     localStorage.setItem('usuarioNombre', usuario.nombre)
@@ -127,6 +131,7 @@ function App() {
   const menu = {
     abierto: menuAbierto,
     alternar: alternarMenu,
+    cerrar: cerrarMenu,
     vista: vista,
     user: user,
     onNavigate: irA,

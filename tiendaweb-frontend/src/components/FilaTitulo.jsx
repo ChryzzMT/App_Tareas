@@ -1,6 +1,8 @@
+import { useRef } from 'react'
 import { BotonMenu, MenuMovil } from './NavMenu'
 
 function FilaTitulo({ titulo, menu, chico, children }) {
+  const botonMenuRef = useRef(null)
   const claseTitulo = chico
     ? 'text-xl font-bold text-white min-w-0'
     : 'text-2xl font-bold text-white min-w-0'
@@ -12,12 +14,12 @@ function FilaTitulo({ titulo, menu, chico, children }) {
           {titulo}
         </h2>
 
-        <BotonMenu menu={menu} />
+        <BotonMenu menu={menu} buttonRef={botonMenuRef} />
       </div>
 
       {children}
 
-      <MenuMovil menu={menu} />
+      <MenuMovil menu={menu} buttonRef={botonMenuRef} />
     </div>
   )
 }
