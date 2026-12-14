@@ -51,7 +51,7 @@ function App() {
   }
 
   function alternarMenu() {
-    setMenuAbierto(!menuAbierto)
+    setMenuAbierto((abierto) => !abierto)
   }
 
   function ingresar(usuario) {
