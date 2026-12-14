@@ -24,6 +24,11 @@ npm run build
 
 genera la carpeta `dist` si se quiere comprobar que compila.
 
+## Navegación
+
+Con sesión iniciada, el logo lleva a **Tareas**. En móvil, el menú se puede cerrar
+con `Escape` o tocando fuera; al abrirlo, el foco pasa al primer enlace.
+
 ## Estructura de carpetas
 
 ```text
