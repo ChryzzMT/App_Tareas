@@ -1,6 +1,6 @@
 import { IconoCheck } from './Iconos'
 
-function Header({ user, onIrAMaterias }) {
+function Header({ user, onIrATareas }) {
   const saludo = user
     ? 'Hola, ' + user.nombre + '. Organiza tus entregas académicas.'
     : 'Organiza materias, entregas y prioridades.'
@@ -8,13 +8,13 @@ function Header({ user, onIrAMaterias }) {
   const claseCheck = 'h-8 w-8 md:h-11 md:w-11 shrink-0 overflow-hidden rounded-lg md:rounded-xl bg-proton text-white'
   let marca
 
-  // Sin sesión el check es solo el logo: Materias no se puede abrir.
+  // Sin sesión el check es solo el logo: Tareas requiere iniciar sesión.
   if (user) {
     marca = (
       <button
         type="button"
-        aria-label="Ir a materias"
-        onClick={onIrAMaterias}
+        aria-label="Ir a tareas"
+        onClick={onIrATareas}
         className={claseCheck + ' cursor-pointer p-0'}
       >
         <IconoCheck />
